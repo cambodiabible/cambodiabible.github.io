@@ -31,7 +31,6 @@ Constraints:
 
 - The site must stay fully static. No server code, adapter, or client-side JavaScript unless there is a clear need.
 - Files in `public/` are served as is at the site root (`public/badges/x.png` → `/badges/x.png`).
-- Any `index.html`, `privacy.html`, `header.jpg` or `logoimage512.png` at the repository root is a leftover from the old GitHub Pages site. Astro does not serve them (see §9).
 
 ## 3. Source layout
 
@@ -204,9 +203,7 @@ Defined in `src/styles/global.css`; no other stylesheets.
 
 These are places where the code and this spec disagree, or where a decision is needed:
 
-1. **Kachok missing from text.** `about.astro`, the `index.astro` meta description and `README.md` list eight languages and leave out Kachok.
-2. **Tampuan YouVersion link** points to the generic `https://www.bible.com/app`, not to the Tampuan version.
-3. **Legacy root files.** `index.html`, `privacy.html`, `PrivacyPolicy.md`, `header.jpg` and `logoimage512.png` at the repo root are from the old GitHub Pages site and are not served by Astro. If no store listing still uses the old URLs, delete them.
-4. **Bunong** uses a plain button rather than a `site` badge, unlike other partner sites.
-5. **Hard-coded resources.** Language resources live in `if` blocks in one page file. With nine languages this works; if the list grows, move resources into `languages.js` as data and render them in a loop.
-6. **`lang` attribute.** Pages are marked `lang="en"` although captions include Khmer script. Consider `lang="km"` on Khmer spans so screen readers and font fallback handle them correctly.
+1. **Tampuan YouVersion link** points to the generic `https://www.bible.com/app`, not to the Tampuan version.
+2. **Bunong** uses a plain button rather than a `site` badge, unlike other partner sites.
+3. **Hard-coded resources.** Language resources live in `if` blocks in one page file. With nine languages this works; if the list grows, move resources into `languages.js` as data and render them in a loop.
+4. **`lang` attribute.** Pages are marked `lang="en"` although captions include Khmer script. Consider `lang="km"` on Khmer spans so screen readers and font fallback handle them correctly.

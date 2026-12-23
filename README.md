@@ -1,7 +1,7 @@
 # Cambodia Bible
 
 The Cambodia Bible website is built with Astro as a static site. It includes a
-home page, individual pages for Brao, Bunong, Cham, Jarai, Khmer, Kuy, Krung,
+home page, individual pages for Brao, Bunong, Cham, Jarai, Kachok, Khmer, Kuy, Krung,
 and Tampuan, plus About, Fonts, and Privacy pages.
 
 ## Local development
