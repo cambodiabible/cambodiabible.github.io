@@ -8,8 +8,7 @@ Cambodia Bible publishes Scripture apps and other resources for the minority lan
 
 1. Lets a visitor pick a language and find every place to get Scripture in that language: app stores, online readers, YouVersion, Bible.is, partner sites, keyboards, books and social media pages.
 2. Hosts the privacy policies that Google Play and the Apple App Store require for Cambodia Bible's apps.
-3. Hosts direct downloads (beta APKs, audio timing files) that are not yet in a store.
-4. Points readers to the fonts they need to display the scripts.
+3. Points readers to the fonts they need to display the scripts.
 
 Audience: speakers of these languages and the people who serve them, often on Android phones and slow connections. Store reviewers read the privacy pages.
 
@@ -56,7 +55,6 @@ public/
   header.jpg                Banner image
   logoimage512.png          Logo, favicon, and language card icon
   badges/                   Store and partner logos used by StoreBadge
-  kachok/                   Kachok downloads (APK, timing files zip)
 ```
 
 ## 4. Pages and routes
@@ -98,7 +96,7 @@ Generated from `languages.js` by `getStaticPaths`. Current languages:
 | Bunong | `bunong` | Button linking to bvp-bunong.org |
 | Cham | `cham` | Google Play (FCBH), online reader, Bible.is, two Kalaam Apps Google Play apps |
 | Jarai | `jarai` | Google Play, App Store (JKB and Scripture Earth), online reader, two YouVersion versions; then Jarai Songs (Play and App Store), Bloom Library, three Facebook pages, Keyman keyboard |
-| Kachok | `kachok` | Download buttons: Android APK (beta) and Ruth timing files zip |
+| Kachok | `kachok` | None yet (intro text only) |
 | Khmer | `khmer` | Google Play, App Store, YouVersion |
 | Kuy | `kuy` | YouVersion, Bible.is |
 | Krung | `krung` | Google Play, App Store, online reader, Bible.is |
@@ -165,8 +163,6 @@ Props: `type`, `href`, `name` (used only in the label) are required. Optional: `
 
 All badges open in a new tab with `rel="noreferrer"`. The black badges are sized to match the 54px Apple badge; the Google Play PNG is shown at 80px with −13px margins to trim its built-in padding.
 
-For a plain local download (e.g. Kachok), use `<a class="button" href="/…" download>` instead of a badge.
-
 ## 6. Visual design
 
 Defined in `src/styles/global.css`; no other stylesheets.
@@ -195,7 +191,7 @@ Defined in `src/styles/global.css`; no other stylesheets.
 
 **Change the privacy policy text.** Edit `PrivacyPolicy.astro` and update `LAST_UPDATED`. The change applies to `/privacy/` and every per-app page. Text that mentions the app should use `{app}` (mid-sentence) or `{App}` (sentence start) so it reads correctly in both versions.
 
-**Host a download.** Put the file in `public/<language>/` and link it with a `download` button. Large binaries make the repo larger every time they change, so remove superseded versions.
+**Large downloads.** Do not commit APKs, audio or other large binaries to this repo: every version stays in git history and is served by Cloudflare Pages (25 MiB per-file limit). Host them elsewhere (a store, a test track, cloud storage or a GitHub release) and link to them with a badge or button.
 
 **Deploy.** Push to `main`; Cloudflare Pages builds and publishes.
 
